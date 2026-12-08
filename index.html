@@ -1,1 +1,484 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTZONE - Portal Olahraga</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #172b46;
+}
+
+/* NAVBAR */
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eee;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #142b4a;
+}
+
+.logo span {
+    color: #e63946;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #e63946;
+}
+
+/* HERO SECTION */
+.hero {
+    width: 100%;
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: #777;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* BERITA TERBARU */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.news-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+.news-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.news-content {
+    padding: 20px;
+}
+
+.news-category {
+    color: #e63946;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.news-content h3 {
+    margin: 12px 0;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.news-content p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* CABANG OLAHRAGA */
+.sports-section {
+    background: white;
+}
+
+.sports-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.sport-card {
+    background: #f5f7fa;
+    text-align: center;
+    padding: 25px 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sport-card:hover {
+    transform: translateY(-5px);
+    color: #e63946;
+}
+
+.sport-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.sport-card h3 {
+    font-size: 15px;
+}
+
+/* BERITA POPULER */
+.popular {
+    background: #142b4a;
+    color: white;
+}
+
+.popular .section-desc {
+    color: #ccd4df;
+}
+
+.popular-content {
+    background: #203b5d;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.popular-content:hover {
+    background: #294b73;
+}
+
+.popular-content h3 {
+    margin-bottom: 10px;
+}
+
+.popular-content p {
+    color: #ccd4df;
+    line-height: 1.6;
+}
+
+/* JADWAL PERTANDINGAN */
+.schedule-list {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.match {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5px;
+    border-bottom: 1px solid #eee;
+    gap: 10px;
+}
+
+.match:last-child {
+    border-bottom: none;
+}
+
+.match span {
+    font-weight: bold;
+}
+
+.match small {
+    color: #888;
+}
+
+/* FOOTER */
+footer {
+    background: #0c1d33;
+    color: white;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+footer p {
+    color: #b9c5d3;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-menu a {
+        font-size: 12px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sports-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .match {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav class="navbar">
+
+    <div class="logo">
+        SPORT<span>ZONE</span>
+    </div>
+
+    <ul class="nav-menu">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#olahraga">Olahraga</a></li>
+        <li><a href="#populer">Populer</a></li>
+        <li><a href="#jadwal">Jadwal</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="beranda">
+    <img src="cabor.png"
+         alt="SPORTZONE Portal Olahraga">
+</section>
+
+<!-- BERITA TERBARU -->
+<section class="container" id="berita">
+
+    <h2 class="section-title">Berita Terbaru</h2>
+
+    <p class="section-desc">
+        Informasi dan perkembangan terbaru dunia olahraga.
+    </p>
+
+    <div class="news-grid">
+
+        <article class="news-card">
+            <img src="bola.jpg"
+                 alt="Sepak bola">
+
+            <div class="news-content">
+                <span class="news-category">SEPAK BOLA</span>
+                <h3>Perkembangan Dunia Sepak Bola</h3>
+                <p>Ikuti berbagai informasi dan perkembangan terbaru dari dunia sepak bola.</p>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700"
+                 alt="Basket">
+
+            <div class="news-content">
+                <span class="news-category">BASKET</span>
+                <h3>Persaingan Basket Semakin Menarik</h3>
+                <p>Berbagai pertandingan basket menghadirkan persaingan yang menarik.</p>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=700"
+                 alt="Bulutangkis">
+
+            <div class="news-content">
+                <span class="news-category">BULUTANGKIS</span>
+                <h3>Perkembangan Atlet Bulutangkis</h3>
+                <p>Simak perkembangan atlet dan turnamen bulutangkis.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- CABANG OLAHRAGA -->
+<section class="sports-section" id="olahraga">
+
+    <div class="container">
+
+        <h2 class="section-title">Cabang Olahraga</h2>
+
+        <p class="section-desc">
+            Kenali berbagai cabang olahraga populer.
+        </p>
+
+        <div class="sports-grid">
+
+            <div class="sport-card">
+                <div class="sport-icon">⚽</div>
+                <h3>Sepak Bola</h3>
+            </div>
+
+            <div class="sport-card">
+                <div class="sport-icon">🏀</div>
+                <h3>Basket</h3>
+            </div>
+
+            <div class="sport-card">
+                <div class="sport-icon">🏸</div>
+                <h3>Bulutangkis</h3>
+            </div>
+
+            <div class="sport-card">
+                <div class="sport-icon">🏐</div>
+                <h3>Voli</h3>
+            </div>
+
+            <div class="sport-card">
+                <div class="sport-icon">🏃</div>
+                <h3>Atletik</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BERITA POPULER -->
+<section class="popular" id="populer">
+
+    <div class="container">
+
+        <h2 class="section-title">Berita Populer</h2>
+
+        <p class="section-desc">
+            Topik olahraga yang menarik untuk diikuti.
+        </p>
+
+        <div class="popular-content">
+            <h3>01. Perkembangan Sepak Bola Dunia</h3>
+            <p>Informasi mengenai kompetisi dan perkembangan klub sepak bola.</p>
+        </div>
+
+        <div class="popular-content">
+            <h3>02. Persaingan Basket Internasional</h3>
+            <p>Berbagai kompetisi basket menghadirkan pertandingan menarik.</p>
+        </div>
+
+        <div class="popular-content">
+            <h3>03. Turnamen Bulutangkis</h3>
+            <p>Informasi pertandingan dan perkembangan atlet bulutangkis.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- JADWAL PERTANDINGAN -->
+<section class="container" id="jadwal">
+
+    <h2 class="section-title">Jadwal Pertandingan</h2>
+
+    <p class="section-desc">
+        Contoh tampilan jadwal pertandingan olahraga.
+    </p>
+
+    <div class="schedule-list">
+
+        <div class="match">
+            <span>Sepak Bola</span>
+            <small>Jadwal menyusul</small>
+            <span>VS</span>
+        </div>
+
+        <div class="match">
+            <span>Basket</span>
+            <small>Jadwal menyusul</small>
+            <span>VS</span>
+        </div>
+
+        <div class="match">
+            <span>Voli</span>
+            <small>Jadwal menyusul</small>
+            <span>VS</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="logo">
+        SPORT<span>ZONE</span>
+    </div>
+
+    <p>
+        Portal informasi olahraga dari berbagai cabang olahraga.
+    </p>
+
+    <p>
+        &copy; 2026 SPORTZONE. All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+  </html>
+
